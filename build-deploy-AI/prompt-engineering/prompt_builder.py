@@ -57,3 +57,18 @@ def build_prompt(pattern_name, variables, system_override=None):
             "variables_used": list(variables.keys())
         }
     }
+
+# multi-turn
+def build_multi_turn(pattern_name, turns, system_override=None):
+    pattern = PROMPT_PATTERNS.get(pattern_name)
+    if not pattern:
+        raise ValueError(
+            f"Unknown pattern: {pattern_name}"
+        )
+
+    system = system_override or (
+            f"You are an AI assistant applying the {pattern['name']} prompt pattern. "
+            "Follow the instructions in the user prompt precisely. "
+            "Be clear, accurate, and specific. Avoid unnecessary verbosity, "
+            "never invent facts, and explicitly acknowledge uncertainty when needed."
+        )
