@@ -72,3 +72,4 @@ def build_multi_turn(pattern_name, turns, system_override=None):
             "Be clear, accurate, and specific. Avoid unnecessary verbosity, "
             "never invent facts, and explicitly acknowledge uncertainty when needed."
         )
+    
