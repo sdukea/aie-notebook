@@ -24,5 +24,13 @@ def build_prompt(pattern_name, variables, system_override=None):
         "style": "simple and direct",
         "priority": "understanding over memorization"
     }
-    - inherently, we check the given variables input with the actual variables the prompt needs to find the ones missing
+    - inherently, we check the given variables input with the actual variables the prompt needs - to find the missed
     """
+
+    if missing:
+        raise ValueError(
+            f"Missing variables for {pattern_name}: {missing}"
+        )
+
+    # render prompt
+    
