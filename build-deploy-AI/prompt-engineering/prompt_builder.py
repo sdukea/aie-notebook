@@ -33,4 +33,27 @@ def build_prompt(pattern_name, variables, system_override=None):
         )
 
     # render prompt
-    
+    rendered = pattern['template'].format(**variables)
+
+    """
+    - **variables automatically unpacks all the given variables and formats it to the pattern template so that the
+    rendered prompt is the template filled with the given (input) user variables
+    - if variables are missing, this won't get executed as we would have already raised an error above/stops execution
+    """
+
+    system = system_override or (
+        f"You are an AI assistant applying the {pattern['name']} prompt pattern. "
+        "Follow the instructions in the user prompt precisely. "
+        "Be clear, accurate, and specific. Avoid unnecessary verbosity, "
+        "never invent facts, and explicitly acknowledge uncertainty when needed."
+    )
+
+    return {
+        "system": system,
+        "user": rendered,
+        "pattern": pattern_name,
+        "metadata": {
+            "description": pattern['description'],
+            "variables_used": list(variables.keys())
+        }
+    }
