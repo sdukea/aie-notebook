@@ -92,3 +92,4 @@ def build_multi_turn(pattern_name, turns, system_override=None):
         "temperature": pattern['temperature'],
         "pattern": pattern_name
     }
+
