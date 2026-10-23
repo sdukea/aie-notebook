@@ -82,4 +82,13 @@ def build_multi_turn(pattern_name, turns, system_override=None):
     ]
     """
 
-    
+    # initial message – the system prompt
+    messages = [{"role": "system", "content": system}]
+    for role, content in turns:
+        messages.append({"role": role, "content": content})
+
+    return {
+        "messages": messages,
+        "temperature": pattern['temperature'],
+        "pattern": pattern_name
+    }
