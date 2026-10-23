@@ -184,6 +184,6 @@ Each entry links to its code, its evaluation results, and its write-up.
 
 <div align="center">
 
-<sub>Syon Duk Abraham</sub>
+<sub>Syon Duke Abraham</sub>
 
 </div>
