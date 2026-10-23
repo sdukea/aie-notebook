@@ -72,4 +72,14 @@ def build_multi_turn(pattern_name, turns, system_override=None):
             "Be clear, accurate, and specific. Avoid unnecessary verbosity, "
             "never invent facts, and explicitly acknowledge uncertainty when needed."
         )
+
+    """
+    - how 'turns' will look like:
+    turns = [
+        ("user", "What is machine learning?"),
+        ("assistant", "Machine learning is a field of AI."),
+        ("user", "Give me an example.")
+    ]
+    """
+
     
