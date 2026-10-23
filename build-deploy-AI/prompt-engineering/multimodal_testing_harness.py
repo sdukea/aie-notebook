@@ -90,3 +90,22 @@ def format_google_request(prompt):
             "maxOutputTokens": MODEL_CONFIGS["gemini-1.5-pro"]["max_tokens"],
         },
     }
+
+FORMATTERS = {
+    "openai": format_openai_requests,
+    "anthropic": format_anthropic_request,
+    "google": format_google_request
+}
+
+# run prompt tests
+def run_prompt_test(prompt, models=None):
+    if models is None:
+        models = list(MODEL_CONFIGS.keys())
+
+    results = {}
+    for model_name in models:
+        config = MODEL_CONFIGS[model_name]
+        formatter = FORMATTERS[config['provider']]
+        request = formatter(prompt)
+
+    
