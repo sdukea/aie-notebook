@@ -43,8 +43,9 @@ parameters such as the model, temperature and token limit
 - build_prompt() only returns the prompt (a Python dictionary) but the API expects a request with a particular schema
 - data (input to the API) must conform to the API's expected schema, and formatters help accomplish this by converting
 - the prompt to a provider-specific API request with the expected structure
+- each model provider defines its own API request structure, so the prompt must be formatted accordingly
 
-(OpenAI request format)
+(OpenAI request format/structure)
 request = {
     "model": "gpt-4o",
     "messages": [
@@ -67,3 +68,13 @@ def format_openai_requests(prompt):
     "max_tokens": 2048
 }
 
+def format_anthropic_request(prompt):
+    return {
+        "model": MODEL_CONFIGS["claude-3.5-sonnet"]["model"],
+        "system": prompt["system"],
+        "messages": [
+            {"role": "user", "content": prompt["user"]},
+        ],
+        "temperature": prompt["temperature"],
+        "max_tokens": MODEL_CONFIGS["claude-3.5-sonnet"]["max_tokens"],
+    }
