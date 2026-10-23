@@ -78,3 +78,15 @@ def format_anthropic_request(prompt):
         "temperature": prompt["temperature"],
         "max_tokens": MODEL_CONFIGS["claude-3.5-sonnet"]["max_tokens"],
     }
+
+def format_google_request(prompt):
+    return {
+        "model": MODEL_CONFIGS["gemini-1.5-pro"]["model"],
+        "contents": [
+            {"role": "user", "parts": [{"text": f"{prompt['system']}\n\n{prompt['user']}"}]},
+        ],
+        "generationConfig": {
+            "temperature": prompt["temperature"],
+            "maxOutputTokens": MODEL_CONFIGS["gemini-1.5-pro"]["max_tokens"],
+        },
+    }
