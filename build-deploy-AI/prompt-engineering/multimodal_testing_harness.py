@@ -37,10 +37,12 @@ MODEL_CONFIGS = {
 # formatters – takes data in one structure and converts it into another structure
 
 """
-OpenAI expects a request, which is a complete package you send to the API including the prompt and configuration
+when using the OpenAI API, it needs an API request - a complete package containing the prompt (input) and configuration
+parameters such as the model, temperature and token limit
 
-- the API cannot directly ingest a Python dictionary as a prompt (what build_prompt() returns)
-- it needs input of a specific format (an API request), and the formatter helps convert the prompt (dict.) accordingly 
+- build_prompt() only returns the prompt (a Python dictionary) but the API expects a request with a particular schema
+- data (input to the API) must conform to the API's expected schema, and formatters help accomplish this by converting
+- the prompt to a provider-specific API request with the expected structure
 
 (OpenAI request format)
 request = {
@@ -53,6 +55,7 @@ request = {
     "max_tokens": 2048
 }
 """
+
 def format_openai_requests(prompt):
     request = {
     "model": "gpt-4o",
@@ -63,3 +66,4 @@ def format_openai_requests(prompt):
     "temperature": 0.3,
     "max_tokens": 2048
 }
+
