@@ -1,14 +1,10 @@
-<div align="center">
-
-# AI Engineering
+# aie-4 (AI Engineering, 4)
 
 **Building AI systems that can be explained, tested, and trusted.**
 
 A working record of implementations, experiments, and engineering notes across four disciplines of applied AI.
 
 [Tracks](#research-tracks) · [Method](#method) · [Standards](#engineering-standards) · [Career Routes](#career-routes) · [Progress](#progress-ledger) · [Reference](#reference)
-
-</div>
 
 ---
 
@@ -188,6 +184,6 @@ Each entry links to its code, its evaluation results, and its write-up.
 
 <div align="center">
 
-<sub>Understand the mechanism · Measure the behavior · Document the decision</sub>
+<sub>Syon Duk Abraham</sub>
 
 </div>
