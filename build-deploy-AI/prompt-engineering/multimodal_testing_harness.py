@@ -97,6 +97,18 @@ FORMATTERS = {
     "google": format_google_request
 }
 
+# simulate an LLM call
+def simulate_llm_call(model_name, request):
+    time.sleep(0.01)
+
+    request_JSON = json.dumps(request, sort_keys=True).encode()
+    """
+    json.dumps(request, sort_keys=True) - converts Python dict. to a JSON-formatted string representation
+    .encode() - converts the string representation to bytes (for the next step - hash)
+    """
+
+    prompt_hash = None
+
 # run prompt tests
 def run_prompt_test(prompt, models=None):
     if models is None:
@@ -107,5 +119,3 @@ def run_prompt_test(prompt, models=None):
         config = MODEL_CONFIGS[model_name]
         formatter = FORMATTERS[config['provider']]
         request = formatter(prompt)
-
-    
