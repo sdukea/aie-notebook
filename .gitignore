@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Data, checkpoints, model weights
+data/
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.bin
+
+# Env / OS
+.env
+.DS_Store

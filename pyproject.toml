@@ -1,0 +1,17 @@
+[project]
+name = "aie-notebook"
+version = "0.1.0"
+description = "Working notebook for a 14-week AI engineering roadmap: backprop to on-device LLM inference."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "torch",
+    "jupyterlab",
+]
+
+[dependency-groups]
+dev = ["ruff", "pytest"]
+
+[tool.uv]
+package = false
