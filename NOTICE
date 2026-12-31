@@ -1,0 +1,3 @@
+The MIT license in LICENSE covers the code I wrote in this repository. It does not cover:
+
+- Material from others that the notes and notebooks follow, such as Andrej Karpathy's micrograd (https://github.com/karpathy/micrograd), which keeps its own license.
